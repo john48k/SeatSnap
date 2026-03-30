@@ -4,8 +4,8 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@fastshot/auth';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { UpgradeBanner } from '@/components/upgrade-banner';
 import { useProfile } from '@/hooks/use-profile';
 import { useAppStore } from '@/store/useAppStore';
@@ -20,6 +20,7 @@ const PRO_FEATURES = [
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { signOut } = useAuth();
+  const { colors } = useTheme();
   const profile = useProfile();
   const preferences = useAppStore((s) => s.preferences);
   const toggleDarkMode = useAppStore((s) => s.toggleDarkMode);
@@ -27,7 +28,7 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
+      style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{
         paddingTop: insets.top + 16,
         paddingBottom: 40,
@@ -39,7 +40,7 @@ export default function ProfileScreen() {
         style={{
           fontFamily: Fonts.bold,
           fontSize: 28,
-          color: Colors.text,
+          color: colors.text,
           marginBottom: 24,
           letterSpacing: -0.5,
         }}
@@ -50,7 +51,7 @@ export default function ProfileScreen() {
       {/* User Card */}
       <View
         style={{
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 18,
           borderCurve: 'continuous',
           padding: 20,
@@ -58,7 +59,7 @@ export default function ProfileScreen() {
           alignItems: 'center',
           gap: 16,
           marginBottom: 20,
-          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+          boxShadow: colors.cardShadow,
         }}
       >
         <Image
@@ -76,7 +77,7 @@ export default function ProfileScreen() {
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: 18,
-              color: Colors.text,
+              color: colors.text,
             }}
           >
             {profile.name}
@@ -86,7 +87,7 @@ export default function ProfileScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 12,
-              color: Colors.textTertiary,
+              color: colors.textTertiary,
               marginBottom: 4,
             }}
           >
@@ -96,8 +97,8 @@ export default function ProfileScreen() {
             <View
               style={{
                 backgroundColor: profile.isPro
-                  ? Colors.primaryFaint
-                  : Colors.surfaceSecondary,
+                  ? colors.primaryFaint
+                  : colors.surfaceSecondary,
                 paddingHorizontal: 10,
                 paddingVertical: 3,
                 borderRadius: 100,
@@ -107,13 +108,13 @@ export default function ProfileScreen() {
               }}
             >
               {profile.isPro && (
-                <Ionicons name="diamond" size={12} color={Colors.primary} />
+                <Ionicons name="diamond" size={12} color={colors.primary} />
               )}
               <Text
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 12,
-                  color: profile.isPro ? Colors.primary : Colors.textSecondary,
+                  color: profile.isPro ? colors.primary : colors.textSecondary,
                 }}
               >
                 {profile.isPro ? 'Pro' : 'Free'}
@@ -123,7 +124,7 @@ export default function ProfileScreen() {
               style={{
                 fontFamily: Fonts.regular,
                 fontSize: 12,
-                color: Colors.textTertiary,
+                color: colors.textTertiary,
               }}
             >
               {profile.role === 'staff' ? 'Staff' : 'Student'}
@@ -132,7 +133,7 @@ export default function ProfileScreen() {
         </View>
       </View>
 
-      {/* Upgrade banner (for free users) */}
+      {/* Upgrade banner */}
       {!profile.isPro && (
         <View style={{ marginBottom: 20 }}>
           <UpgradeBanner />
@@ -142,12 +143,12 @@ export default function ProfileScreen() {
       {/* Pro Features list */}
       <View
         style={{
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 18,
           borderCurve: 'continuous',
           overflow: 'hidden',
           marginBottom: 20,
-          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+          boxShadow: colors.cardShadow,
         }}
       >
         <View
@@ -161,7 +162,7 @@ export default function ProfileScreen() {
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: 15,
-              color: Colors.text,
+              color: colors.text,
             }}
           >
             Pro Features
@@ -177,19 +178,19 @@ export default function ProfileScreen() {
               paddingVertical: 13,
               gap: 14,
               borderTopWidth: i > 0 ? 1 : 0,
-              borderTopColor: Colors.borderLight,
+              borderTopColor: colors.borderLight,
             }}
           >
             <Ionicons
               name={feature.icon as keyof typeof Ionicons.glyphMap}
               size={20}
-              color={profile.isPro ? Colors.available : Colors.textTertiary}
+              color={profile.isPro ? colors.available : colors.textTertiary}
             />
             <Text
               style={{
                 fontFamily: Fonts.regular,
                 fontSize: 14,
-                color: Colors.text,
+                color: colors.text,
                 flex: 1,
               }}
             >
@@ -198,7 +199,7 @@ export default function ProfileScreen() {
             <Ionicons
               name={profile.isPro ? 'checkmark-circle' : 'lock-closed'}
               size={18}
-              color={profile.isPro ? Colors.available : Colors.textTertiary}
+              color={profile.isPro ? colors.available : colors.textTertiary}
             />
           </View>
         ))}
@@ -207,12 +208,12 @@ export default function ProfileScreen() {
       {/* Settings */}
       <View
         style={{
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 18,
           borderCurve: 'continuous',
           overflow: 'hidden',
           marginBottom: 20,
-          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+          boxShadow: colors.cardShadow,
         }}
       >
         <View
@@ -226,7 +227,7 @@ export default function ProfileScreen() {
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: 15,
-              color: Colors.text,
+              color: colors.text,
             }}
           >
             Settings
@@ -244,15 +245,15 @@ export default function ProfileScreen() {
           }}
         >
           <Ionicons
-            name="moon-outline"
+            name={preferences.darkMode ? 'moon' : 'moon-outline'}
             size={20}
-            color={Colors.textSecondary}
+            color={colors.textSecondary}
           />
           <Text
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.text,
+              color: colors.text,
               flex: 1,
             }}
           >
@@ -261,7 +262,7 @@ export default function ProfileScreen() {
           <Switch
             value={preferences.darkMode}
             onValueChange={toggleDarkMode}
-            trackColor={{ true: Colors.primary, false: Colors.borderLight }}
+            trackColor={{ true: colors.primary, false: colors.borderLight }}
           />
         </View>
 
@@ -274,19 +275,19 @@ export default function ProfileScreen() {
             paddingVertical: 12,
             gap: 14,
             borderTopWidth: 1,
-            borderTopColor: Colors.borderLight,
+            borderTopColor: colors.borderLight,
           }}
         >
           <Ionicons
             name="notifications-outline"
             size={20}
-            color={Colors.textSecondary}
+            color={colors.textSecondary}
           />
           <Text
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.text,
+              color: colors.text,
               flex: 1,
             }}
           >
@@ -295,7 +296,7 @@ export default function ProfileScreen() {
           <Switch
             value={preferences.notificationsEnabled}
             onValueChange={toggleNotifications}
-            trackColor={{ true: Colors.primary, false: Colors.borderLight }}
+            trackColor={{ true: colors.primary, false: colors.borderLight }}
           />
         </View>
       </View>
@@ -304,7 +305,7 @@ export default function ProfileScreen() {
       <Pressable
         onPress={signOut}
         style={({ pressed }) => ({
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 14,
           borderCurve: 'continuous',
           paddingVertical: 15,
@@ -313,16 +314,16 @@ export default function ProfileScreen() {
           justifyContent: 'center',
           gap: 8,
           borderWidth: 1,
-          borderColor: Colors.full + '30',
+          borderColor: colors.full + '30',
           opacity: pressed ? 0.85 : 1,
         })}
       >
-        <Ionicons name="log-out-outline" size={20} color={Colors.full} />
+        <Ionicons name="log-out-outline" size={20} color={colors.full} />
         <Text
           style={{
             fontFamily: Fonts.semiBold,
             fontSize: 15,
-            color: Colors.full,
+            color: colors.full,
           }}
         >
           Sign Out
@@ -334,7 +335,7 @@ export default function ProfileScreen() {
         style={{
           fontFamily: Fonts.regular,
           fontSize: 12,
-          color: Colors.textTertiary,
+          color: colors.textTertiary,
           textAlign: 'center',
           marginTop: 24,
         }}

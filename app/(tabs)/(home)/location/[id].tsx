@@ -4,8 +4,8 @@ import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { AvailabilityBadge } from '@/components/availability-badge';
 import { ZoneItem } from '@/components/zone-item';
 import { useProfile } from '@/hooks/use-profile';
@@ -15,6 +15,7 @@ export default function LocationDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const locations = useAppStore((s) => s.locations);
   const zones = useAppStore((s) => s.zones);
   const profile = useProfile();
@@ -29,16 +30,16 @@ export default function LocationDetailScreen() {
           flex: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: Colors.background,
+          backgroundColor: colors.background,
           gap: 12,
         }}
       >
-        <Ionicons name="alert-circle-outline" size={48} color={Colors.textTertiary} />
+        <Ionicons name="alert-circle-outline" size={48} color={colors.textTertiary} />
         <Text
           style={{
             fontFamily: Fonts.medium,
             fontSize: 16,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
           }}
         >
           Location not found
@@ -48,7 +49,7 @@ export default function LocationDetailScreen() {
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: 14,
-              color: Colors.primary,
+              color: colors.primary,
             }}
           >
             Go Back
@@ -63,7 +64,7 @@ export default function LocationDetailScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingBottom: 32 }}
@@ -72,7 +73,7 @@ export default function LocationDetailScreen() {
         {/* Header Image */}
         <View style={{ position: 'relative' }}>
           <Image
-            source={{ uri: location.imageUrl }}
+            source={location.imageUrl}
             style={{ width: '100%', height: 240 }}
             contentFit="cover"
             transition={300}
@@ -105,14 +106,14 @@ export default function LocationDetailScreen() {
               boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
             })}
           >
-            <Ionicons name="chevron-back" size={22} color={Colors.text} />
+            <Ionicons name="chevron-back" size={22} color="#111827" />
           </Pressable>
         </View>
 
         {/* Content */}
         <View
           style={{
-            backgroundColor: Colors.surface,
+            backgroundColor: colors.surface,
             marginTop: -20,
             borderTopLeftRadius: 24,
             borderTopRightRadius: 24,
@@ -126,7 +127,7 @@ export default function LocationDetailScreen() {
             style={{
               fontFamily: Fonts.bold,
               fontSize: 24,
-              color: Colors.text,
+              color: colors.text,
               marginBottom: 10,
               letterSpacing: -0.3,
             }}
@@ -146,7 +147,7 @@ export default function LocationDetailScreen() {
               style={{
                 fontFamily: Fonts.semiBold,
                 fontSize: 18,
-                color: Colors.text,
+                color: colors.text,
                 marginBottom: 4,
               }}
             >
@@ -164,13 +165,13 @@ export default function LocationDetailScreen() {
                 <Ionicons
                   name="layers-outline"
                   size={36}
-                  color={Colors.textTertiary}
+                  color={colors.textTertiary}
                 />
                 <Text
                   style={{
                     fontFamily: Fonts.regular,
                     fontSize: 14,
-                    color: Colors.textSecondary,
+                    color: colors.textSecondary,
                   }}
                 >
                   No zones available
@@ -194,7 +195,7 @@ export default function LocationDetailScreen() {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: profile.isPro ? Colors.primary : Colors.surfaceSecondary,
+                backgroundColor: profile.isPro ? colors.primary : colors.surfaceSecondary,
                 borderRadius: 14,
                 borderCurve: 'continuous',
                 paddingVertical: 15,
@@ -207,25 +208,25 @@ export default function LocationDetailScreen() {
                 <Ionicons
                   name="lock-closed"
                   size={16}
-                  color={Colors.textTertiary}
+                  color={colors.textTertiary}
                 />
               )}
               <Text
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 15,
-                  color: profile.isPro ? Colors.textInverse : Colors.textSecondary,
+                  color: profile.isPro ? '#FFFFFF' : colors.textSecondary,
                 }}
               >
                 Reserve a Seat
               </Text>
               {!profile.isPro && (
-                <Ionicons name="diamond" size={14} color={Colors.primary} />
+                <Ionicons name="diamond" size={14} color={colors.primary} />
               )}
             </Pressable>
           </Link>
 
-          {/* Staff Update link — only visible to staff */}
+          {/* Staff Update link */}
           {profile.role === 'staff' && (
             <Link href="/staff" asChild>
               <Pressable
@@ -240,7 +241,7 @@ export default function LocationDetailScreen() {
                   style={{
                     fontFamily: Fonts.medium,
                     fontSize: 14,
-                    color: Colors.textTertiary,
+                    color: colors.textTertiary,
                   }}
                 >
                   Staff Update

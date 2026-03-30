@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { AvailabilityBadge } from './availability-badge';
 import type { Zone } from '@/store/types';
 
@@ -11,6 +11,7 @@ interface ZoneItemProps {
 }
 
 export function ZoneItem({ zone, isLast = false }: ZoneItemProps) {
+  const { colors } = useTheme();
   const percentage = Math.round(
     (zone.availableSeats / zone.totalSeats) * 100
   );
@@ -20,7 +21,7 @@ export function ZoneItem({ zone, isLast = false }: ZoneItemProps) {
       style={{
         paddingVertical: 14,
         borderBottomWidth: isLast ? 0 : 1,
-        borderBottomColor: Colors.borderLight,
+        borderBottomColor: colors.borderLight,
         gap: 8,
       }}
     >
@@ -36,7 +37,7 @@ export function ZoneItem({ zone, isLast = false }: ZoneItemProps) {
           style={{
             fontFamily: Fonts.semiBold,
             fontSize: 15,
-            color: Colors.text,
+            color: colors.text,
             flex: 1,
           }}
           numberOfLines={1}
@@ -57,7 +58,7 @@ export function ZoneItem({ zone, isLast = false }: ZoneItemProps) {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 13,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             fontVariant: ['tabular-nums'],
           }}
         >
@@ -67,7 +68,7 @@ export function ZoneItem({ zone, isLast = false }: ZoneItemProps) {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 12,
-            color: Colors.textTertiary,
+            color: colors.textTertiary,
           }}
         >
           Last updated {zone.lastUpdated}

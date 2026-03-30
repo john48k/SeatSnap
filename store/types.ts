@@ -6,7 +6,7 @@ export interface Location {
   id: string;
   name: string;
   type: LocationType;
-  imageUrl: string;
+  imageUrl: string | number;
   overallStatus: SeatStatus;
   totalSeats: number;
   availableSeats: number;

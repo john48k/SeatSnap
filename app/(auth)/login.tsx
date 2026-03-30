@@ -13,11 +13,12 @@ import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@fastshot/auth';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { signInWithEmail, signInWithGoogle, isLoading, error, clearError } =
     useAuth();
 
@@ -37,7 +38,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
-        style={{ flex: 1, backgroundColor: Colors.background }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           paddingTop: insets.top + 48,
           paddingBottom: insets.bottom + 32,
@@ -55,19 +56,19 @@ export default function LoginScreen() {
               height: 56,
               borderRadius: 16,
               borderCurve: 'continuous',
-              backgroundColor: Colors.primary,
+              backgroundColor: colors.primary,
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: 16,
             }}
           >
-            <Ionicons name="school" size={28} color={Colors.textInverse} />
+            <Ionicons name="school" size={28} color="#FFFFFF" />
           </View>
           <Text
             style={{
               fontFamily: Fonts.bold,
               fontSize: 28,
-              color: Colors.text,
+              color: colors.text,
               letterSpacing: -0.5,
             }}
           >
@@ -77,7 +78,7 @@ export default function LoginScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 15,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
               marginTop: 4,
             }}
           >
@@ -89,7 +90,7 @@ export default function LoginScreen() {
         {error && (
           <View
             style={{
-              backgroundColor: Colors.fullBg,
+              backgroundColor: colors.fullBg,
               borderRadius: 12,
               borderCurve: 'continuous',
               padding: 14,
@@ -99,13 +100,13 @@ export default function LoginScreen() {
               marginBottom: 20,
             }}
           >
-            <Ionicons name="alert-circle" size={20} color={Colors.full} />
+            <Ionicons name="alert-circle" size={20} color={colors.full} />
             <Text
               selectable
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.fullText,
+                color: colors.fullText,
                 flex: 1,
               }}
             >
@@ -123,22 +124,22 @@ export default function LoginScreen() {
             alignItems: 'center',
             justifyContent: 'center',
             gap: 10,
-            backgroundColor: Colors.surface,
+            backgroundColor: colors.surface,
             borderRadius: 14,
             borderCurve: 'continuous',
             borderWidth: 1,
-            borderColor: Colors.border,
+            borderColor: colors.border,
             paddingVertical: 14,
             opacity: pressed ? 0.85 : isLoading ? 0.6 : 1,
             marginBottom: 20,
           })}
         >
-          <Ionicons name="logo-google" size={20} color={Colors.text} />
+          <Ionicons name="logo-google" size={20} color={colors.text} />
           <Text
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: 15,
-              color: Colors.text,
+              color: colors.text,
             }}
           >
             Continue with Google
@@ -155,19 +156,19 @@ export default function LoginScreen() {
           }}
         >
           <View
-            style={{ flex: 1, height: 1, backgroundColor: Colors.border }}
+            style={{ flex: 1, height: 1, backgroundColor: colors.border }}
           />
           <Text
             style={{
               fontFamily: Fonts.regular,
               fontSize: 13,
-              color: Colors.textTertiary,
+              color: colors.textTertiary,
             }}
           >
             or
           </Text>
           <View
-            style={{ flex: 1, height: 1, backgroundColor: Colors.border }}
+            style={{ flex: 1, height: 1, backgroundColor: colors.border }}
           />
         </View>
 
@@ -178,7 +179,7 @@ export default function LoginScreen() {
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.textSecondary,
+                color: colors.textSecondary,
               }}
             >
               Email
@@ -187,19 +188,19 @@ export default function LoginScreen() {
               value={email}
               onChangeText={setEmail}
               placeholder="your@email.edu"
-              placeholderTextColor={Colors.textTertiary}
+              placeholderTextColor={colors.textTertiary}
               autoCapitalize="none"
               keyboardType="email-address"
               autoComplete="email"
               style={{
                 fontFamily: Fonts.regular,
                 fontSize: 15,
-                color: Colors.text,
-                backgroundColor: Colors.surface,
+                color: colors.text,
+                backgroundColor: colors.surface,
                 borderRadius: 12,
                 borderCurve: 'continuous',
                 borderWidth: 1,
-                borderColor: Colors.border,
+                borderColor: colors.border,
                 paddingHorizontal: 16,
                 paddingVertical: 14,
               }}
@@ -211,7 +212,7 @@ export default function LoginScreen() {
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.textSecondary,
+                color: colors.textSecondary,
               }}
             >
               Password
@@ -221,18 +222,18 @@ export default function LoginScreen() {
                 value={password}
                 onChangeText={setPassword}
                 placeholder="Enter your password"
-                placeholderTextColor={Colors.textTertiary}
+                placeholderTextColor={colors.textTertiary}
                 secureTextEntry={!showPassword}
                 autoComplete="password"
                 style={{
                   fontFamily: Fonts.regular,
                   fontSize: 15,
-                  color: Colors.text,
-                  backgroundColor: Colors.surface,
+                  color: colors.text,
+                  backgroundColor: colors.surface,
                   borderRadius: 12,
                   borderCurve: 'continuous',
                   borderWidth: 1,
-                  borderColor: Colors.border,
+                  borderColor: colors.border,
                   paddingHorizontal: 16,
                   paddingVertical: 14,
                   paddingRight: 48,
@@ -251,7 +252,7 @@ export default function LoginScreen() {
                 <Ionicons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                   size={20}
-                  color={Colors.textTertiary}
+                  color={colors.textTertiary}
                 />
               </Pressable>
             </View>
@@ -272,7 +273,7 @@ export default function LoginScreen() {
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.primary,
+                color: colors.primary,
               }}
             >
               Forgot Password?
@@ -285,7 +286,7 @@ export default function LoginScreen() {
           onPress={handleLogin}
           disabled={isLoading || !email.trim() || !password}
           style={({ pressed }) => ({
-            backgroundColor: Colors.primary,
+            backgroundColor: colors.primary,
             borderRadius: 14,
             borderCurve: 'continuous',
             paddingVertical: 16,
@@ -297,13 +298,13 @@ export default function LoginScreen() {
           })}
         >
           {isLoading ? (
-            <ActivityIndicator color={Colors.textInverse} />
+            <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text
               style={{
                 fontFamily: Fonts.semiBold,
                 fontSize: 16,
-                color: Colors.textInverse,
+                color: '#FFFFFF',
               }}
             >
               Sign In
@@ -325,7 +326,7 @@ export default function LoginScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             {"Don't have an account?"}
@@ -336,7 +337,7 @@ export default function LoginScreen() {
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 14,
-                  color: Colors.primary,
+                  color: colors.primary,
                 }}
               >
                 Sign Up

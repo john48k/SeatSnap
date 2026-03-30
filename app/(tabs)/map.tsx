@@ -2,23 +2,24 @@ import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { useAppStore } from '@/store/useAppStore';
-
-const statusDotColor = {
-  available: Colors.available,
-  almost_full: Colors.almostFull,
-  full: Colors.full,
-};
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const locations = useAppStore((s) => s.locations);
+
+  const statusDotColor = {
+    available: colors.available,
+    almost_full: colors.almostFull,
+    full: colors.full,
+  };
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
+      style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{
         paddingTop: insets.top + 16,
         paddingBottom: 32,
@@ -30,7 +31,7 @@ export default function MapScreen() {
         style={{
           fontFamily: Fonts.bold,
           fontSize: 28,
-          color: Colors.text,
+          color: colors.text,
           marginBottom: 8,
           letterSpacing: -0.5,
         }}
@@ -41,7 +42,7 @@ export default function MapScreen() {
         style={{
           fontFamily: Fonts.regular,
           fontSize: 14,
-          color: Colors.textSecondary,
+          color: colors.textSecondary,
           marginBottom: 28,
         }}
       >
@@ -51,14 +52,14 @@ export default function MapScreen() {
       {/* Stylized map placeholder */}
       <View
         style={{
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 20,
           borderCurve: 'continuous',
           padding: 24,
           alignItems: 'center',
           justifyContent: 'center',
           minHeight: 280,
-          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+          boxShadow: colors.cardShadowSm,
           gap: 16,
           marginBottom: 24,
         }}
@@ -68,18 +69,18 @@ export default function MapScreen() {
             width: 72,
             height: 72,
             borderRadius: 36,
-            backgroundColor: Colors.primaryFaint,
+            backgroundColor: colors.primaryFaint,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="map-outline" size={36} color={Colors.primary} />
+          <Ionicons name="map-outline" size={36} color={colors.primary} />
         </View>
         <Text
           style={{
             fontFamily: Fonts.semiBold,
             fontSize: 17,
-            color: Colors.text,
+            color: colors.text,
           }}
         >
           Campus Map
@@ -88,7 +89,7 @@ export default function MapScreen() {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 14,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             textAlign: 'center',
             lineHeight: 20,
             maxWidth: 260,
@@ -108,9 +109,9 @@ export default function MapScreen() {
         }}
       >
         {[
-          { label: 'Available', color: Colors.available },
-          { label: 'Almost Full', color: Colors.almostFull },
-          { label: 'Full', color: Colors.full },
+          { label: 'Available', color: colors.available },
+          { label: 'Almost Full', color: colors.almostFull },
+          { label: 'Full', color: colors.full },
         ].map((item) => (
           <View
             key={item.label}
@@ -128,7 +129,7 @@ export default function MapScreen() {
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 12,
-                color: Colors.textSecondary,
+                color: colors.textSecondary,
               }}
             >
               {item.label}
@@ -147,14 +148,14 @@ export default function MapScreen() {
             <View
               key={location.id}
               style={{
-                backgroundColor: Colors.surface,
+                backgroundColor: colors.surface,
                 borderRadius: 14,
                 borderCurve: 'continuous',
                 padding: 16,
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: 14,
-                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                boxShadow: colors.cardShadowSm,
               }}
             >
               <View
@@ -170,7 +171,7 @@ export default function MapScreen() {
                   style={{
                     fontFamily: Fonts.semiBold,
                     fontSize: 14,
-                    color: Colors.text,
+                    color: colors.text,
                   }}
                   numberOfLines={1}
                 >
@@ -180,7 +181,7 @@ export default function MapScreen() {
                   style={{
                     fontFamily: Fonts.regular,
                     fontSize: 12,
-                    color: Colors.textSecondary,
+                    color: colors.textSecondary,
                     marginTop: 2,
                     fontVariant: ['tabular-nums'],
                   }}

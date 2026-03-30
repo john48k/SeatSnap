@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import type { SeatStatus } from '@/store/types';
 
 interface AvailabilityBadgeProps {
@@ -10,32 +10,34 @@ interface AvailabilityBadgeProps {
   size?: 'small' | 'medium';
 }
 
-const statusConfig = {
-  available: {
-    label: 'Available',
-    bg: Colors.availableBg,
-    text: Colors.availableText,
-    dot: Colors.available,
-  },
-  almost_full: {
-    label: 'Almost Full',
-    bg: Colors.almostFullBg,
-    text: Colors.almostFullText,
-    dot: Colors.almostFull,
-  },
-  full: {
-    label: 'Full',
-    bg: Colors.fullBg,
-    text: Colors.fullText,
-    dot: Colors.full,
-  },
-};
-
 export function AvailabilityBadge({
   status,
   percentage,
   size = 'small',
 }: AvailabilityBadgeProps) {
+  const { colors } = useTheme();
+
+  const statusConfig = {
+    available: {
+      label: 'Available',
+      bg: colors.availableBg,
+      text: colors.availableText,
+      dot: colors.available,
+    },
+    almost_full: {
+      label: 'Almost Full',
+      bg: colors.almostFullBg,
+      text: colors.almostFullText,
+      dot: colors.almostFull,
+    },
+    full: {
+      label: 'Full',
+      bg: colors.fullBg,
+      text: colors.fullText,
+      dot: colors.full,
+    },
+  };
+
   const config = statusConfig[status];
   const isSmall = size === 'small';
 

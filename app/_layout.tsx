@@ -8,8 +8,45 @@ import { adapty } from 'react-native-adapty';
 import { AuthProvider } from '@fastshot/auth';
 import { supabase } from '@/lib/supabase';
 import { Colors } from '@/constants/Colors';
+import { useTheme } from '@/hooks/use-theme';
 
 SplashScreen.preventAutoHideAsync();
+
+function ThemedStack() {
+  const { isDark, colors } = useTheme();
+
+  return (
+    <>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="auth/callback" />
+        <Stack.Screen
+          name="staff"
+          options={{
+            presentation: 'modal',
+            headerShown: false,
+            contentStyle: { backgroundColor: Colors.dark },
+          }}
+        />
+        <Stack.Screen
+          name="upgrade"
+          options={{
+            presentation: 'modal',
+            headerShown: false,
+            contentStyle: { backgroundColor: Colors.dark },
+          }}
+        />
+      </Stack>
+    </>
+  );
+}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(FontMap);
@@ -47,33 +84,7 @@ export default function RootLayout() {
         afterLogin: '/(tabs)',
       }}
     >
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: Colors.background },
-        }}
-      >
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="auth/callback" />
-        <Stack.Screen
-          name="staff"
-          options={{
-            presentation: 'modal',
-            headerShown: false,
-            contentStyle: { backgroundColor: Colors.dark },
-          }}
-        />
-        <Stack.Screen
-          name="upgrade"
-          options={{
-            presentation: 'modal',
-            headerShown: false,
-            contentStyle: { backgroundColor: Colors.dark },
-          }}
-        />
-      </Stack>
+      <ThemedStack />
     </AuthProvider>
   );
 }

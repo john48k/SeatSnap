@@ -41,7 +41,8 @@ export const MOCK_LOCATIONS: Location[] = [
     id: 'loc-5',
     name: 'West Wing Reading Room',
     type: 'library',
-    imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop',
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    imageUrl: require('../assets/photos/west_wing_reading_room.png') as number,
     overallStatus: 'almost_full',
     totalSeats: 80,
     availableSeats: 12,

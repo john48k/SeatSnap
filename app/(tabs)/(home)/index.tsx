@@ -8,14 +8,15 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { LocationCard } from '@/components/location-card';
 import { useAppStore } from '@/store/useAppStore';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const { colors } = useTheme();
   const locations = useAppStore((s) => s.locations);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -29,7 +30,6 @@ export default function HomeScreen() {
     );
   }, [locations, searchQuery]);
 
-  // Responsive 2-column grid: use half the available width minus padding/gap
   const cardGap = 12;
   const horizontalPadding = 20;
   const numColumns = width > 600 ? 3 : 2;
@@ -38,7 +38,7 @@ export default function HomeScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
+      style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{
         paddingTop: insets.top + 8,
         paddingBottom: 24,
@@ -58,18 +58,18 @@ export default function HomeScreen() {
               height: 36,
               borderRadius: 10,
               borderCurve: 'continuous',
-              backgroundColor: Colors.primary,
+              backgroundColor: colors.primary,
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Ionicons name="school" size={20} color={Colors.textInverse} />
+            <Ionicons name="school" size={20} color="#FFFFFF" />
           </View>
           <Text
             style={{
               fontFamily: Fonts.bold,
               fontSize: 24,
-              color: Colors.text,
+              color: colors.text,
               letterSpacing: -0.5,
             }}
           >
@@ -80,7 +80,7 @@ export default function HomeScreen() {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 14,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             marginLeft: 46,
             marginTop: -2,
           }}
@@ -94,7 +94,7 @@ export default function HomeScreen() {
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          backgroundColor: Colors.surfaceSecondary,
+          backgroundColor: colors.surfaceSecondary,
           borderRadius: 14,
           borderCurve: 'continuous',
           paddingHorizontal: 14,
@@ -103,17 +103,17 @@ export default function HomeScreen() {
           marginBottom: 22,
         }}
       >
-        <Ionicons name="search" size={20} color={Colors.textTertiary} />
+        <Ionicons name="search" size={20} color={colors.textTertiary} />
         <TextInput
           value={searchQuery}
           onChangeText={setSearchQuery}
           placeholder="Search locations or study hubs"
-          placeholderTextColor={Colors.textTertiary}
+          placeholderTextColor={colors.textTertiary}
           style={{
             flex: 1,
             fontFamily: Fonts.regular,
             fontSize: 15,
-            color: Colors.text,
+            color: colors.text,
             height: '100%',
           } as any}
         />
@@ -121,7 +121,7 @@ export default function HomeScreen() {
           <Ionicons
             name="close-circle"
             size={18}
-            color={Colors.textTertiary}
+            color={colors.textTertiary}
             onPress={() => setSearchQuery('')}
           />
         )}
@@ -137,12 +137,12 @@ export default function HomeScreen() {
             gap: 12,
           }}
         >
-          <Ionicons name="search-outline" size={48} color={Colors.textTertiary} />
+          <Ionicons name="search-outline" size={48} color={colors.textTertiary} />
           <Text
             style={{
               fontFamily: Fonts.medium,
               fontSize: 16,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             No locations found
@@ -151,7 +151,7 @@ export default function HomeScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.textTertiary,
+              color: colors.textTertiary,
               textAlign: 'center',
             }}
           >

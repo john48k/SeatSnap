@@ -12,13 +12,14 @@ import {
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { supabase } from '@/lib/supabase';
 import type { UserRole } from '@/store/types';
 
 export default function SignUpScreen() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,15 +39,11 @@ export default function SignUpScreen() {
     setIsLoading(true);
     setError(null);
     try {
-      // Call Supabase directly to include user_metadata
       const { error: signUpError, data } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
-          data: {
-            name: name.trim(),
-            role: selectedRole,
-          },
+          data: { name: name.trim(), role: selectedRole },
         },
       });
 
@@ -55,10 +52,7 @@ export default function SignUpScreen() {
         return;
       }
 
-      // Check if email confirmation is required
-      if (data.session) {
-        // Auto-confirmed — AuthProvider will handle redirect
-      } else {
+      if (!data.session) {
         setEmailSent(true);
       }
     } catch (err) {
@@ -75,7 +69,7 @@ export default function SignUpScreen() {
       <View
         style={{
           flex: 1,
-          backgroundColor: Colors.background,
+          backgroundColor: colors.background,
           alignItems: 'center',
           justifyContent: 'center',
           paddingHorizontal: 32,
@@ -87,19 +81,19 @@ export default function SignUpScreen() {
             width: 72,
             height: 72,
             borderRadius: 36,
-            backgroundColor: Colors.availableBg,
+            backgroundColor: colors.availableBg,
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: 8,
           }}
         >
-          <Ionicons name="mail-outline" size={36} color={Colors.available} />
+          <Ionicons name="mail-outline" size={36} color={colors.available} />
         </View>
         <Text
           style={{
             fontFamily: Fonts.bold,
             fontSize: 22,
-            color: Colors.text,
+            color: colors.text,
             textAlign: 'center',
           }}
         >
@@ -110,13 +104,13 @@ export default function SignUpScreen() {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 15,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             textAlign: 'center',
             lineHeight: 22,
           }}
         >
           {"We've sent a verification link to "}
-          <Text style={{ fontFamily: Fonts.semiBold, color: Colors.text }}>
+          <Text style={{ fontFamily: Fonts.semiBold, color: colors.text }}>
             {email}
           </Text>
           . Tap the link to activate your account.
@@ -124,7 +118,7 @@ export default function SignUpScreen() {
         <Link href="/(auth)/login" asChild>
           <Pressable
             style={({ pressed }) => ({
-              backgroundColor: Colors.primary,
+              backgroundColor: colors.primary,
               borderRadius: 14,
               borderCurve: 'continuous',
               paddingVertical: 14,
@@ -137,7 +131,7 @@ export default function SignUpScreen() {
               style={{
                 fontFamily: Fonts.semiBold,
                 fontSize: 15,
-                color: Colors.textInverse,
+                color: '#FFFFFF',
               }}
             >
               Back to Sign In
@@ -148,13 +142,26 @@ export default function SignUpScreen() {
     );
   }
 
+  const inputStyle = {
+    fontFamily: Fonts.regular,
+    fontSize: 15,
+    color: colors.text,
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    borderCurve: 'continuous' as const,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  };
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
-        style={{ flex: 1, backgroundColor: Colors.background }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           paddingTop: insets.top + 32,
           paddingBottom: insets.bottom + 32,
@@ -173,25 +180,21 @@ export default function SignUpScreen() {
                 height: 38,
                 borderRadius: 12,
                 borderCurve: 'continuous',
-                backgroundColor: Colors.surfaceSecondary,
+                backgroundColor: colors.surfaceSecondary,
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: 24,
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <Ionicons
-                name="chevron-back"
-                size={20}
-                color={Colors.text}
-              />
+              <Ionicons name="chevron-back" size={20} color={colors.text} />
             </Pressable>
           </Link>
           <Text
             style={{
               fontFamily: Fonts.bold,
               fontSize: 28,
-              color: Colors.text,
+              color: colors.text,
               letterSpacing: -0.5,
               marginBottom: 6,
             }}
@@ -202,7 +205,7 @@ export default function SignUpScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 15,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             Join SeatSnap to find campus seating
@@ -213,7 +216,7 @@ export default function SignUpScreen() {
         {error && (
           <View
             style={{
-              backgroundColor: Colors.fullBg,
+              backgroundColor: colors.fullBg,
               borderRadius: 12,
               borderCurve: 'continuous',
               padding: 14,
@@ -223,13 +226,13 @@ export default function SignUpScreen() {
               marginBottom: 20,
             }}
           >
-            <Ionicons name="alert-circle" size={20} color={Colors.full} />
+            <Ionicons name="alert-circle" size={20} color={colors.full} />
             <Text
               selectable
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.fullText,
+                color: colors.fullText,
                 flex: 1,
               }}
             >
@@ -240,82 +243,39 @@ export default function SignUpScreen() {
 
         {/* Form */}
         <View style={{ gap: 16, marginBottom: 24 }}>
-          {/* Name */}
           <View style={{ gap: 6 }}>
-            <Text
-              style={{
-                fontFamily: Fonts.medium,
-                fontSize: 13,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: colors.textSecondary }}>
               Full Name
             </Text>
             <TextInput
               value={name}
               onChangeText={setName}
               placeholder="Alex Johnson"
-              placeholderTextColor={Colors.textTertiary}
+              placeholderTextColor={colors.textTertiary}
               autoCapitalize="words"
               autoComplete="name"
-              style={{
-                fontFamily: Fonts.regular,
-                fontSize: 15,
-                color: Colors.text,
-                backgroundColor: Colors.surface,
-                borderRadius: 12,
-                borderCurve: 'continuous',
-                borderWidth: 1,
-                borderColor: Colors.border,
-                paddingHorizontal: 16,
-                paddingVertical: 14,
-              }}
+              style={inputStyle}
             />
           </View>
 
-          {/* Email */}
           <View style={{ gap: 6 }}>
-            <Text
-              style={{
-                fontFamily: Fonts.medium,
-                fontSize: 13,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: colors.textSecondary }}>
               Email
             </Text>
             <TextInput
               value={email}
               onChangeText={setEmail}
               placeholder="your@email.edu"
-              placeholderTextColor={Colors.textTertiary}
+              placeholderTextColor={colors.textTertiary}
               autoCapitalize="none"
               keyboardType="email-address"
               autoComplete="email"
-              style={{
-                fontFamily: Fonts.regular,
-                fontSize: 15,
-                color: Colors.text,
-                backgroundColor: Colors.surface,
-                borderRadius: 12,
-                borderCurve: 'continuous',
-                borderWidth: 1,
-                borderColor: Colors.border,
-                paddingHorizontal: 16,
-                paddingVertical: 14,
-              }}
+              style={inputStyle}
             />
           </View>
 
-          {/* Password */}
           <View style={{ gap: 6 }}>
-            <Text
-              style={{
-                fontFamily: Fonts.medium,
-                fontSize: 13,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: colors.textSecondary }}>
               Password
             </Text>
             <View style={{ position: 'relative' }}>
@@ -323,37 +283,19 @@ export default function SignUpScreen() {
                 value={password}
                 onChangeText={setPassword}
                 placeholder="At least 6 characters"
-                placeholderTextColor={Colors.textTertiary}
+                placeholderTextColor={colors.textTertiary}
                 secureTextEntry={!showPassword}
                 autoComplete="new-password"
-                style={{
-                  fontFamily: Fonts.regular,
-                  fontSize: 15,
-                  color: Colors.text,
-                  backgroundColor: Colors.surface,
-                  borderRadius: 12,
-                  borderCurve: 'continuous',
-                  borderWidth: 1,
-                  borderColor: Colors.border,
-                  paddingHorizontal: 16,
-                  paddingVertical: 14,
-                  paddingRight: 48,
-                }}
+                style={{ ...inputStyle, paddingRight: 48 }}
               />
               <Pressable
                 onPress={() => setShowPassword(!showPassword)}
-                style={{
-                  position: 'absolute',
-                  right: 14,
-                  top: 0,
-                  bottom: 0,
-                  justifyContent: 'center',
-                }}
+                style={{ position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' }}
               >
                 <Ionicons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                   size={20}
-                  color={Colors.textTertiary}
+                  color={colors.textTertiary}
                 />
               </Pressable>
             </View>
@@ -361,28 +303,14 @@ export default function SignUpScreen() {
 
           {/* Role Selection */}
           <View style={{ gap: 8 }}>
-            <Text
-              style={{
-                fontFamily: Fonts.medium,
-                fontSize: 13,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: colors.textSecondary }}>
               I am a...
             </Text>
             <View style={{ flexDirection: 'row', gap: 10 }}>
-              {[
-                {
-                  value: 'student' as UserRole,
-                  label: 'Student',
-                  icon: 'school-outline',
-                },
-                {
-                  value: 'staff' as UserRole,
-                  label: 'Staff / Guard',
-                  icon: 'shield-outline',
-                },
-              ].map((option) => (
+              {([
+                { value: 'student' as UserRole, label: 'Student', icon: 'school-outline' },
+                { value: 'staff' as UserRole, label: 'Staff / Guard', icon: 'shield-outline' },
+              ]).map((option) => (
                 <Pressable
                   key={option.value}
                   onPress={() => setSelectedRole(option.value)}
@@ -393,39 +321,26 @@ export default function SignUpScreen() {
                     justifyContent: 'center',
                     gap: 8,
                     backgroundColor:
-                      selectedRole === option.value
-                        ? Colors.primaryFaint
-                        : Colors.surface,
+                      selectedRole === option.value ? colors.primaryFaint : colors.surface,
                     borderRadius: 12,
                     borderCurve: 'continuous',
                     borderWidth: 2,
                     borderColor:
-                      selectedRole === option.value
-                        ? Colors.primary
-                        : Colors.border,
+                      selectedRole === option.value ? colors.primary : colors.border,
                     paddingVertical: 14,
                     opacity: pressed ? 0.85 : 1,
                   })}
                 >
                   <Ionicons
-                    name={
-                      option.icon as keyof typeof Ionicons.glyphMap
-                    }
+                    name={option.icon as keyof typeof Ionicons.glyphMap}
                     size={20}
-                    color={
-                      selectedRole === option.value
-                        ? Colors.primary
-                        : Colors.textSecondary
-                    }
+                    color={selectedRole === option.value ? colors.primary : colors.textSecondary}
                   />
                   <Text
                     style={{
                       fontFamily: Fonts.semiBold,
                       fontSize: 14,
-                      color:
-                        selectedRole === option.value
-                          ? Colors.primary
-                          : Colors.textSecondary,
+                      color: selectedRole === option.value ? colors.primary : colors.textSecondary,
                     }}
                   >
                     {option.label}
@@ -439,35 +354,23 @@ export default function SignUpScreen() {
         {/* Create Account Button */}
         <Pressable
           onPress={handleSignUp}
-          disabled={
-            isLoading || !name.trim() || !email.trim() || !password
-          }
+          disabled={isLoading || !name.trim() || !email.trim() || !password}
           style={({ pressed }) => ({
-            backgroundColor: Colors.primary,
+            backgroundColor: colors.primary,
             borderRadius: 14,
             borderCurve: 'continuous',
             paddingVertical: 16,
             alignItems: 'center',
             justifyContent: 'center',
             opacity:
-              pressed
-                ? 0.85
-                : isLoading || !name.trim() || !email.trim() || !password
-                  ? 0.5
-                  : 1,
+              pressed ? 0.85 : isLoading || !name.trim() || !email.trim() || !password ? 0.5 : 1,
             marginBottom: 20,
           })}
         >
           {isLoading ? (
-            <ActivityIndicator color={Colors.textInverse} />
+            <ActivityIndicator color="#FFFFFF" />
           ) : (
-            <Text
-              style={{
-                fontFamily: Fonts.semiBold,
-                fontSize: 16,
-                color: Colors.textInverse,
-              }}
-            >
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 16, color: '#FFFFFF' }}>
               Create Account
             </Text>
           )}
@@ -483,24 +386,12 @@ export default function SignUpScreen() {
             paddingTop: 16,
           }}
         >
-          <Text
-            style={{
-              fontFamily: Fonts.regular,
-              fontSize: 14,
-              color: Colors.textSecondary,
-            }}
-          >
+          <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: colors.textSecondary }}>
             Already have an account?
           </Text>
           <Link href="/(auth)/login" asChild>
             <Pressable>
-              <Text
-                style={{
-                  fontFamily: Fonts.semiBold,
-                  fontSize: 14,
-                  color: Colors.primary,
-                }}
-              >
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: colors.primary }}>
                 Sign In
               </Text>
             </Pressable>

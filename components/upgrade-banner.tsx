@@ -2,19 +2,21 @@ import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 
 interface UpgradeBannerProps {
   compact?: boolean;
 }
 
 export function UpgradeBanner({ compact = false }: UpgradeBannerProps) {
+  const { colors } = useTheme();
+
   return (
     <Link href="/upgrade" asChild>
       <Pressable
         style={({ pressed }) => ({
-          backgroundColor: Colors.primaryFaint,
+          backgroundColor: colors.primaryFaint,
           borderRadius: 14,
           borderCurve: 'continuous',
           padding: compact ? 14 : 18,
@@ -22,7 +24,7 @@ export function UpgradeBanner({ compact = false }: UpgradeBannerProps) {
           alignItems: 'center',
           gap: 14,
           borderWidth: 1,
-          borderColor: Colors.primaryLight + '30',
+          borderColor: colors.primaryLight + '30',
           opacity: pressed ? 0.9 : 1,
         })}
       >
@@ -32,19 +34,19 @@ export function UpgradeBanner({ compact = false }: UpgradeBannerProps) {
             height: 44,
             borderRadius: 12,
             borderCurve: 'continuous',
-            backgroundColor: Colors.primary,
+            backgroundColor: colors.primary,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="diamond" size={22} color={Colors.textInverse} />
+          <Ionicons name="diamond" size={22} color="#FFFFFF" />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Text
             style={{
               fontFamily: Fonts.semiBold,
               fontSize: compact ? 14 : 15,
-              color: Colors.primary,
+              color: colors.primary,
             }}
           >
             Upgrade to Pro
@@ -53,7 +55,7 @@ export function UpgradeBanner({ compact = false }: UpgradeBannerProps) {
             style={{
               fontFamily: Fonts.regular,
               fontSize: compact ? 12 : 13,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
               lineHeight: 18,
             }}
           >
@@ -65,7 +67,7 @@ export function UpgradeBanner({ compact = false }: UpgradeBannerProps) {
         <Ionicons
           name="chevron-forward"
           size={18}
-          color={Colors.textTertiary}
+          color={colors.textTertiary}
         />
       </Pressable>
     </Link>

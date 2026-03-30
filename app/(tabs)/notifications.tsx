@@ -2,27 +2,22 @@ import React from 'react';
 import { View, Text, ScrollView, Pressable, Switch } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 import { UpgradeBanner } from '@/components/upgrade-banner';
 import { useAppStore } from '@/store/useAppStore';
 
-const statusIcon: Record<string, { icon: string; color: string; }> = {
-  Available: { icon: 'checkmark-circle', color: Colors.available },
-  'Almost Full': { icon: 'warning', color: Colors.almostFull },
-  Full: { icon: 'close-circle', color: Colors.full },
-};
-
 function getStatusFromMessage(message: string) {
-  if (message.includes('Available') || message.includes('available'))
-    return statusIcon['Available'];
-  if (message.includes('Almost Full')) return statusIcon['Almost Full'];
-  if (message.includes('Full')) return statusIcon['Full'];
-  return statusIcon['Available'];
+  if (message.includes('Almost Full'))
+    return { icon: 'warning' as const, color: '#F59E0B' };
+  if (message.includes('Full'))
+    return { icon: 'close-circle' as const, color: '#EF4444' };
+  return { icon: 'checkmark-circle' as const, color: '#10B981' };
 }
 
 export default function NotificationsScreen() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const notifications = useAppStore((s) => s.notifications);
   const markNotificationRead = useAppStore((s) => s.markNotificationRead);
   const markAllNotificationsRead = useAppStore(
@@ -36,7 +31,7 @@ export default function NotificationsScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
+      style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{
         paddingTop: insets.top + 16,
         paddingBottom: 32,
@@ -57,7 +52,7 @@ export default function NotificationsScreen() {
           style={{
             fontFamily: Fonts.bold,
             fontSize: 28,
-            color: Colors.text,
+            color: colors.text,
             letterSpacing: -0.5,
           }}
         >
@@ -72,7 +67,7 @@ export default function NotificationsScreen() {
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 14,
-                color: Colors.primary,
+                color: colors.primary,
               }}
             >
               Mark all read
@@ -87,26 +82,26 @@ export default function NotificationsScreen() {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          backgroundColor: Colors.surface,
+          backgroundColor: colors.surface,
           borderRadius: 14,
           borderCurve: 'continuous',
           padding: 16,
           marginBottom: 20,
           marginTop: 12,
-          boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+          boxShadow: colors.cardShadowSm,
         }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Ionicons
             name="notifications-outline"
             size={22}
-            color={Colors.primary}
+            color={colors.primary}
           />
           <Text
             style={{
               fontFamily: Fonts.medium,
               fontSize: 15,
-              color: Colors.text,
+              color: colors.text,
             }}
           >
             Enable Notifications
@@ -115,7 +110,7 @@ export default function NotificationsScreen() {
         <Switch
           value={preferences.notificationsEnabled}
           onValueChange={toggleNotifications}
-          trackColor={{ true: Colors.primary, false: Colors.borderLight }}
+          trackColor={{ true: colors.primary, false: colors.borderLight }}
         />
       </View>
 
@@ -124,7 +119,7 @@ export default function NotificationsScreen() {
         <View style={{ marginBottom: 20 }}>
           <View
             style={{
-              backgroundColor: Colors.surface,
+              backgroundColor: colors.surface,
               borderRadius: 14,
               borderCurve: 'continuous',
               padding: 16,
@@ -132,7 +127,7 @@ export default function NotificationsScreen() {
               alignItems: 'center',
               gap: 14,
               borderWidth: 1,
-              borderColor: Colors.border,
+              borderColor: colors.border,
               opacity: 0.7,
               marginBottom: 12,
             }}
@@ -143,12 +138,12 @@ export default function NotificationsScreen() {
                 height: 40,
                 borderRadius: 10,
                 borderCurve: 'continuous',
-                backgroundColor: Colors.almostFullBg,
+                backgroundColor: colors.almostFullBg,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Ionicons name="flash" size={20} color={Colors.almostFull} />
+              <Ionicons name="flash" size={20} color={colors.almostFull} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <View
@@ -162,7 +157,7 @@ export default function NotificationsScreen() {
                   style={{
                     fontFamily: Fonts.semiBold,
                     fontSize: 14,
-                    color: Colors.text,
+                    color: colors.text,
                   }}
                 >
                   Priority Notifications
@@ -170,14 +165,14 @@ export default function NotificationsScreen() {
                 <Ionicons
                   name="lock-closed"
                   size={12}
-                  color={Colors.textTertiary}
+                  color={colors.textTertiary}
                 />
               </View>
               <Text
                 style={{
                   fontFamily: Fonts.regular,
                   fontSize: 12,
-                  color: Colors.textSecondary,
+                  color: colors.textSecondary,
                 }}
               >
                 Get alerted first when seats open up
@@ -201,13 +196,13 @@ export default function NotificationsScreen() {
           <Ionicons
             name="notifications-off-outline"
             size={48}
-            color={Colors.textTertiary}
+            color={colors.textTertiary}
           />
           <Text
             style={{
               fontFamily: Fonts.medium,
               fontSize: 16,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             No notifications yet
@@ -216,7 +211,7 @@ export default function NotificationsScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.textTertiary,
+              color: colors.textTertiary,
               textAlign: 'center',
             }}
           >
@@ -232,7 +227,7 @@ export default function NotificationsScreen() {
                 key={notif.id}
                 onPress={() => markNotificationRead(notif.id)}
                 style={({ pressed }) => ({
-                  backgroundColor: Colors.surface,
+                  backgroundColor: colors.surface,
                   borderRadius: 14,
                   borderCurve: 'continuous',
                   padding: 16,
@@ -241,15 +236,15 @@ export default function NotificationsScreen() {
                   opacity: pressed ? 0.9 : 1,
                   boxShadow: notif.isRead
                     ? 'none'
-                    : '0 1px 3px rgba(0,0,0,0.08)',
+                    : colors.cardShadowSm,
                   borderLeftWidth: notif.isRead ? 0 : 3,
                   borderLeftColor: notif.isRead
                     ? 'transparent'
-                    : Colors.primary,
+                    : colors.primary,
                 })}
               >
                 <Ionicons
-                  name={iconInfo.icon as keyof typeof Ionicons.glyphMap}
+                  name={iconInfo.icon}
                   size={24}
                   color={iconInfo.color}
                   style={{ marginTop: 1 }}
@@ -259,7 +254,7 @@ export default function NotificationsScreen() {
                     style={{
                       fontFamily: notif.isRead ? Fonts.regular : Fonts.semiBold,
                       fontSize: 14,
-                      color: Colors.text,
+                      color: colors.text,
                       lineHeight: 20,
                     }}
                   >
@@ -269,7 +264,7 @@ export default function NotificationsScreen() {
                     style={{
                       fontFamily: Fonts.regular,
                       fontSize: 12,
-                      color: Colors.textTertiary,
+                      color: colors.textTertiary,
                     }}
                   >
                     {notif.timestamp}
@@ -281,7 +276,7 @@ export default function NotificationsScreen() {
                       width: 8,
                       height: 8,
                       borderRadius: 4,
-                      backgroundColor: Colors.primary,
+                      backgroundColor: colors.primary,
                       marginTop: 6,
                     }}
                   />

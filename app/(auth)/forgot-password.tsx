@@ -13,11 +13,12 @@ import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@fastshot/auth';
-import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function ForgotPasswordScreen() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { resetPassword, isLoading, pendingPasswordReset } = useAuth();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export default function ForgotPasswordScreen() {
       <View
         style={{
           flex: 1,
-          backgroundColor: Colors.background,
+          backgroundColor: colors.background,
           alignItems: 'center',
           justifyContent: 'center',
           paddingHorizontal: 32,
@@ -51,19 +52,19 @@ export default function ForgotPasswordScreen() {
             width: 72,
             height: 72,
             borderRadius: 36,
-            backgroundColor: Colors.primaryFaint,
+            backgroundColor: colors.primaryFaint,
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: 8,
           }}
         >
-          <Ionicons name="mail-outline" size={36} color={Colors.primary} />
+          <Ionicons name="mail-outline" size={36} color={colors.primary} />
         </View>
         <Text
           style={{
             fontFamily: Fonts.bold,
             fontSize: 22,
-            color: Colors.text,
+            color: colors.text,
             textAlign: 'center',
           }}
         >
@@ -73,7 +74,7 @@ export default function ForgotPasswordScreen() {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 15,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             textAlign: 'center',
             lineHeight: 22,
           }}
@@ -83,7 +84,7 @@ export default function ForgotPasswordScreen() {
         <Link href="/(auth)/login" asChild>
           <Pressable
             style={({ pressed }) => ({
-              backgroundColor: Colors.primary,
+              backgroundColor: colors.primary,
               borderRadius: 14,
               borderCurve: 'continuous',
               paddingVertical: 14,
@@ -96,7 +97,7 @@ export default function ForgotPasswordScreen() {
               style={{
                 fontFamily: Fonts.semiBold,
                 fontSize: 15,
-                color: Colors.textInverse,
+                color: '#FFFFFF',
               }}
             >
               Back to Sign In
@@ -113,7 +114,7 @@ export default function ForgotPasswordScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
-        style={{ flex: 1, backgroundColor: Colors.background }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           paddingTop: insets.top + 32,
           paddingBottom: insets.bottom + 32,
@@ -123,7 +124,6 @@ export default function ForgotPasswordScreen() {
         showsVerticalScrollIndicator={false}
         keyboardDismissMode="on-drag"
       >
-        {/* Back button */}
         <Link href="/(auth)/login" asChild>
           <Pressable
             style={({ pressed }) => ({
@@ -131,23 +131,22 @@ export default function ForgotPasswordScreen() {
               height: 38,
               borderRadius: 12,
               borderCurve: 'continuous',
-              backgroundColor: Colors.surfaceSecondary,
+              backgroundColor: colors.surfaceSecondary,
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: 32,
               opacity: pressed ? 0.7 : 1,
             })}
           >
-            <Ionicons name="chevron-back" size={20} color={Colors.text} />
+            <Ionicons name="chevron-back" size={20} color={colors.text} />
           </Pressable>
         </Link>
 
-        {/* Header */}
         <Text
           style={{
             fontFamily: Fonts.bold,
             fontSize: 28,
-            color: Colors.text,
+            color: colors.text,
             letterSpacing: -0.5,
             marginBottom: 6,
           }}
@@ -158,7 +157,7 @@ export default function ForgotPasswordScreen() {
           style={{
             fontFamily: Fonts.regular,
             fontSize: 15,
-            color: Colors.textSecondary,
+            color: colors.textSecondary,
             marginBottom: 32,
             lineHeight: 22,
           }}
@@ -166,11 +165,10 @@ export default function ForgotPasswordScreen() {
           {"Enter the email address associated with your account and we'll send you a link to reset your password."}
         </Text>
 
-        {/* Error */}
         {error && (
           <View
             style={{
-              backgroundColor: Colors.fullBg,
+              backgroundColor: colors.fullBg,
               borderRadius: 12,
               borderCurve: 'continuous',
               padding: 14,
@@ -180,13 +178,13 @@ export default function ForgotPasswordScreen() {
               marginBottom: 20,
             }}
           >
-            <Ionicons name="alert-circle" size={20} color={Colors.full} />
+            <Ionicons name="alert-circle" size={20} color={colors.full} />
             <Text
               selectable
               style={{
                 fontFamily: Fonts.medium,
                 fontSize: 13,
-                color: Colors.fullText,
+                color: colors.fullText,
                 flex: 1,
               }}
             >
@@ -195,13 +193,12 @@ export default function ForgotPasswordScreen() {
           </View>
         )}
 
-        {/* Email Input */}
         <View style={{ gap: 6, marginBottom: 24 }}>
           <Text
             style={{
               fontFamily: Fonts.medium,
               fontSize: 13,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             Email
@@ -210,31 +207,30 @@ export default function ForgotPasswordScreen() {
             value={email}
             onChangeText={setEmail}
             placeholder="your@email.edu"
-            placeholderTextColor={Colors.textTertiary}
+            placeholderTextColor={colors.textTertiary}
             autoCapitalize="none"
             keyboardType="email-address"
             autoComplete="email"
             style={{
               fontFamily: Fonts.regular,
               fontSize: 15,
-              color: Colors.text,
-              backgroundColor: Colors.surface,
+              color: colors.text,
+              backgroundColor: colors.surface,
               borderRadius: 12,
               borderCurve: 'continuous',
               borderWidth: 1,
-              borderColor: Colors.border,
+              borderColor: colors.border,
               paddingHorizontal: 16,
               paddingVertical: 14,
             }}
           />
         </View>
 
-        {/* Submit Button */}
         <Pressable
           onPress={handleReset}
           disabled={isLoading || !email.trim()}
           style={({ pressed }) => ({
-            backgroundColor: Colors.primary,
+            backgroundColor: colors.primary,
             borderRadius: 14,
             borderCurve: 'continuous',
             paddingVertical: 16,
@@ -245,13 +241,13 @@ export default function ForgotPasswordScreen() {
           })}
         >
           {isLoading ? (
-            <ActivityIndicator color={Colors.textInverse} />
+            <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text
               style={{
                 fontFamily: Fonts.semiBold,
                 fontSize: 16,
-                color: Colors.textInverse,
+                color: '#FFFFFF',
               }}
             >
               Send Reset Link
@@ -259,7 +255,6 @@ export default function ForgotPasswordScreen() {
           )}
         </Pressable>
 
-        {/* Back to login */}
         <View
           style={{
             flexDirection: 'row',
@@ -273,7 +268,7 @@ export default function ForgotPasswordScreen() {
             style={{
               fontFamily: Fonts.regular,
               fontSize: 14,
-              color: Colors.textSecondary,
+              color: colors.textSecondary,
             }}
           >
             Remember your password?
@@ -284,7 +279,7 @@ export default function ForgotPasswordScreen() {
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 14,
-                  color: Colors.primary,
+                  color: colors.primary,
                 }}
               >
                 Sign In
