@@ -1,0 +1,302 @@
+import React from 'react';
+import { View, Text, ScrollView, Switch } from 'react-native';
+import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors } from '@/constants/Colors';
+import { Fonts } from '@/constants/Typography';
+import { UpgradeBanner } from '@/components/upgrade-banner';
+import { useAppStore } from '@/store/useAppStore';
+
+const PRO_FEATURES = [
+  { label: 'Real-time live updates', icon: 'pulse' },
+  { label: 'Seat reservation', icon: 'bookmark' },
+  { label: 'Priority notifications', icon: 'flash' },
+  { label: 'No ads', icon: 'eye-off' },
+];
+
+export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
+  const user = useAppStore((s) => s.user);
+  const preferences = useAppStore((s) => s.preferences);
+  const toggleDarkMode = useAppStore((s) => s.toggleDarkMode);
+  const toggleNotifications = useAppStore((s) => s.toggleNotifications);
+
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: Colors.background }}
+      contentContainerStyle={{
+        paddingTop: insets.top + 16,
+        paddingBottom: 40,
+        paddingHorizontal: 20,
+      }}
+      showsVerticalScrollIndicator={false}
+    >
+      <Text
+        style={{
+          fontFamily: Fonts.bold,
+          fontSize: 28,
+          color: Colors.text,
+          marginBottom: 24,
+          letterSpacing: -0.5,
+        }}
+      >
+        Profile
+      </Text>
+
+      {/* User Card */}
+      <View
+        style={{
+          backgroundColor: Colors.surface,
+          borderRadius: 18,
+          borderCurve: 'continuous',
+          padding: 20,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 16,
+          marginBottom: 20,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+        }}
+      >
+        <Image
+          source={{ uri: user.avatarUrl }}
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+          }}
+          contentFit="cover"
+          transition={200}
+        />
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text
+            style={{
+              fontFamily: Fonts.semiBold,
+              fontSize: 18,
+              color: Colors.text,
+            }}
+          >
+            {user.name}
+          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View
+              style={{
+                backgroundColor: user.isPro
+                  ? Colors.primaryFaint
+                  : Colors.surfaceSecondary,
+                paddingHorizontal: 10,
+                paddingVertical: 3,
+                borderRadius: 100,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
+              }}
+            >
+              {user.isPro && (
+                <Ionicons name="diamond" size={12} color={Colors.primary} />
+              )}
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 12,
+                  color: user.isPro ? Colors.primary : Colors.textSecondary,
+                }}
+              >
+                {user.isPro ? 'Pro' : 'Free'}
+              </Text>
+            </View>
+            <Text
+              style={{
+                fontFamily: Fonts.regular,
+                fontSize: 12,
+                color: Colors.textTertiary,
+              }}
+            >
+              {user.role === 'staff' ? 'Staff' : 'Student'}
+            </Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Upgrade banner (for free users) */}
+      {!user.isPro && (
+        <View style={{ marginBottom: 20 }}>
+          <UpgradeBanner />
+        </View>
+      )}
+
+      {/* Pro Features list */}
+      <View
+        style={{
+          backgroundColor: Colors.surface,
+          borderRadius: 18,
+          borderCurve: 'continuous',
+          overflow: 'hidden',
+          marginBottom: 20,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+        }}
+      >
+        <View
+          style={{
+            paddingHorizontal: 16,
+            paddingTop: 16,
+            paddingBottom: 10,
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: Fonts.semiBold,
+              fontSize: 15,
+              color: Colors.text,
+            }}
+          >
+            Pro Features
+          </Text>
+        </View>
+        {PRO_FEATURES.map((feature, i) => (
+          <View
+            key={feature.label}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingHorizontal: 16,
+              paddingVertical: 13,
+              gap: 14,
+              borderTopWidth: i > 0 ? 1 : 0,
+              borderTopColor: Colors.borderLight,
+            }}
+          >
+            <Ionicons
+              name={feature.icon as keyof typeof Ionicons.glyphMap}
+              size={20}
+              color={user.isPro ? Colors.available : Colors.textTertiary}
+            />
+            <Text
+              style={{
+                fontFamily: Fonts.regular,
+                fontSize: 14,
+                color: Colors.text,
+                flex: 1,
+              }}
+            >
+              {feature.label}
+            </Text>
+            <Ionicons
+              name={user.isPro ? 'checkmark-circle' : 'lock-closed'}
+              size={18}
+              color={user.isPro ? Colors.available : Colors.textTertiary}
+            />
+          </View>
+        ))}
+      </View>
+
+      {/* Settings */}
+      <View
+        style={{
+          backgroundColor: Colors.surface,
+          borderRadius: 18,
+          borderCurve: 'continuous',
+          overflow: 'hidden',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+        }}
+      >
+        <View
+          style={{
+            paddingHorizontal: 16,
+            paddingTop: 16,
+            paddingBottom: 10,
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: Fonts.semiBold,
+              fontSize: 15,
+              color: Colors.text,
+            }}
+          >
+            Settings
+          </Text>
+        </View>
+
+        {/* Dark mode */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            gap: 14,
+          }}
+        >
+          <Ionicons
+            name="moon-outline"
+            size={20}
+            color={Colors.textSecondary}
+          />
+          <Text
+            style={{
+              fontFamily: Fonts.regular,
+              fontSize: 14,
+              color: Colors.text,
+              flex: 1,
+            }}
+          >
+            Dark Mode
+          </Text>
+          <Switch
+            value={preferences.darkMode}
+            onValueChange={toggleDarkMode}
+            trackColor={{ true: Colors.primary, false: Colors.borderLight }}
+          />
+        </View>
+
+        {/* Notifications */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            gap: 14,
+            borderTopWidth: 1,
+            borderTopColor: Colors.borderLight,
+          }}
+        >
+          <Ionicons
+            name="notifications-outline"
+            size={20}
+            color={Colors.textSecondary}
+          />
+          <Text
+            style={{
+              fontFamily: Fonts.regular,
+              fontSize: 14,
+              color: Colors.text,
+              flex: 1,
+            }}
+          >
+            Push Notifications
+          </Text>
+          <Switch
+            value={preferences.notificationsEnabled}
+            onValueChange={toggleNotifications}
+            trackColor={{ true: Colors.primary, false: Colors.borderLight }}
+          />
+        </View>
+      </View>
+
+      {/* App version */}
+      <Text
+        style={{
+          fontFamily: Fonts.regular,
+          fontSize: 12,
+          color: Colors.textTertiary,
+          textAlign: 'center',
+          marginTop: 24,
+        }}
+      >
+        SeatSnap v1.0.0
+      </Text>
+    </ScrollView>
+  );
+}
