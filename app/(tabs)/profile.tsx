@@ -1,11 +1,13 @@
 import React from 'react';
-import { View, Text, ScrollView, Switch } from 'react-native';
+import { View, Text, ScrollView, Switch, Pressable } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAuth } from '@fastshot/auth';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { UpgradeBanner } from '@/components/upgrade-banner';
+import { useProfile } from '@/hooks/use-profile';
 import { useAppStore } from '@/store/useAppStore';
 
 const PRO_FEATURES = [
@@ -17,7 +19,8 @@ const PRO_FEATURES = [
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-  const user = useAppStore((s) => s.user);
+  const { signOut } = useAuth();
+  const profile = useProfile();
   const preferences = useAppStore((s) => s.preferences);
   const toggleDarkMode = useAppStore((s) => s.toggleDarkMode);
   const toggleNotifications = useAppStore((s) => s.toggleNotifications);
@@ -59,7 +62,7 @@ export default function ProfileScreen() {
         }}
       >
         <Image
-          source={{ uri: user.avatarUrl }}
+          source={{ uri: profile.avatarUrl }}
           style={{
             width: 60,
             height: 60,
@@ -76,12 +79,23 @@ export default function ProfileScreen() {
               color: Colors.text,
             }}
           >
-            {user.name}
+            {profile.name}
+          </Text>
+          <Text
+            selectable
+            style={{
+              fontFamily: Fonts.regular,
+              fontSize: 12,
+              color: Colors.textTertiary,
+              marginBottom: 4,
+            }}
+          >
+            {profile.email}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <View
               style={{
-                backgroundColor: user.isPro
+                backgroundColor: profile.isPro
                   ? Colors.primaryFaint
                   : Colors.surfaceSecondary,
                 paddingHorizontal: 10,
@@ -92,17 +106,17 @@ export default function ProfileScreen() {
                 gap: 4,
               }}
             >
-              {user.isPro && (
+              {profile.isPro && (
                 <Ionicons name="diamond" size={12} color={Colors.primary} />
               )}
               <Text
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 12,
-                  color: user.isPro ? Colors.primary : Colors.textSecondary,
+                  color: profile.isPro ? Colors.primary : Colors.textSecondary,
                 }}
               >
-                {user.isPro ? 'Pro' : 'Free'}
+                {profile.isPro ? 'Pro' : 'Free'}
               </Text>
             </View>
             <Text
@@ -112,14 +126,14 @@ export default function ProfileScreen() {
                 color: Colors.textTertiary,
               }}
             >
-              {user.role === 'staff' ? 'Staff' : 'Student'}
+              {profile.role === 'staff' ? 'Staff' : 'Student'}
             </Text>
           </View>
         </View>
       </View>
 
       {/* Upgrade banner (for free users) */}
-      {!user.isPro && (
+      {!profile.isPro && (
         <View style={{ marginBottom: 20 }}>
           <UpgradeBanner />
         </View>
@@ -169,7 +183,7 @@ export default function ProfileScreen() {
             <Ionicons
               name={feature.icon as keyof typeof Ionicons.glyphMap}
               size={20}
-              color={user.isPro ? Colors.available : Colors.textTertiary}
+              color={profile.isPro ? Colors.available : Colors.textTertiary}
             />
             <Text
               style={{
@@ -182,9 +196,9 @@ export default function ProfileScreen() {
               {feature.label}
             </Text>
             <Ionicons
-              name={user.isPro ? 'checkmark-circle' : 'lock-closed'}
+              name={profile.isPro ? 'checkmark-circle' : 'lock-closed'}
               size={18}
-              color={user.isPro ? Colors.available : Colors.textTertiary}
+              color={profile.isPro ? Colors.available : Colors.textTertiary}
             />
           </View>
         ))}
@@ -197,6 +211,7 @@ export default function ProfileScreen() {
           borderRadius: 18,
           borderCurve: 'continuous',
           overflow: 'hidden',
+          marginBottom: 20,
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
         }}
       >
@@ -284,6 +299,35 @@ export default function ProfileScreen() {
           />
         </View>
       </View>
+
+      {/* Sign Out Button */}
+      <Pressable
+        onPress={signOut}
+        style={({ pressed }) => ({
+          backgroundColor: Colors.surface,
+          borderRadius: 14,
+          borderCurve: 'continuous',
+          paddingVertical: 15,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          borderWidth: 1,
+          borderColor: Colors.full + '30',
+          opacity: pressed ? 0.85 : 1,
+        })}
+      >
+        <Ionicons name="log-out-outline" size={20} color={Colors.full} />
+        <Text
+          style={{
+            fontFamily: Fonts.semiBold,
+            fontSize: 15,
+            color: Colors.full,
+          }}
+        >
+          Sign Out
+        </Text>
+      </Pressable>
 
       {/* App version */}
       <Text

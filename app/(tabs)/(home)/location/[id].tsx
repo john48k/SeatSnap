@@ -8,6 +8,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { AvailabilityBadge } from '@/components/availability-badge';
 import { ZoneItem } from '@/components/zone-item';
+import { useProfile } from '@/hooks/use-profile';
 import { useAppStore } from '@/store/useAppStore';
 
 export default function LocationDetailScreen() {
@@ -16,7 +17,7 @@ export default function LocationDetailScreen() {
   const insets = useSafeAreaInsets();
   const locations = useAppStore((s) => s.locations);
   const zones = useAppStore((s) => s.zones);
-  const user = useAppStore((s) => s.user);
+  const profile = useProfile();
 
   const location = locations.find((l) => l.id === id);
   const locationZones = zones.filter((z) => z.locationId === id);
@@ -76,7 +77,6 @@ export default function LocationDetailScreen() {
             contentFit="cover"
             transition={300}
           />
-          {/* Gradient overlay for readability */}
           <View
             style={{
               position: 'absolute',
@@ -88,7 +88,6 @@ export default function LocationDetailScreen() {
                 'linear-gradient(to bottom, rgba(0,0,0,0.4), transparent)',
             } as any}
           />
-          {/* Back button */}
           <Pressable
             onPress={() => router.back()}
             style={({ pressed }) => ({
@@ -195,7 +194,7 @@ export default function LocationDetailScreen() {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: user.isPro ? Colors.primary : Colors.surfaceSecondary,
+                backgroundColor: profile.isPro ? Colors.primary : Colors.surfaceSecondary,
                 borderRadius: 14,
                 borderCurve: 'continuous',
                 paddingVertical: 15,
@@ -204,7 +203,7 @@ export default function LocationDetailScreen() {
                 opacity: pressed ? 0.9 : 1,
               })}
             >
-              {!user.isPro && (
+              {!profile.isPro && (
                 <Ionicons
                   name="lock-closed"
                   size={16}
@@ -215,19 +214,19 @@ export default function LocationDetailScreen() {
                 style={{
                   fontFamily: Fonts.semiBold,
                   fontSize: 15,
-                  color: user.isPro ? Colors.textInverse : Colors.textSecondary,
+                  color: profile.isPro ? Colors.textInverse : Colors.textSecondary,
                 }}
               >
                 Reserve a Seat
               </Text>
-              {!user.isPro && (
+              {!profile.isPro && (
                 <Ionicons name="diamond" size={14} color={Colors.primary} />
               )}
             </Pressable>
           </Link>
 
-          {/* Staff Update link */}
-          {(user.role === 'staff' || true) && (
+          {/* Staff Update link — only visible to staff */}
+          {profile.role === 'staff' && (
             <Link href="/staff" asChild>
               <Pressable
                 style={({ pressed }) => ({
@@ -245,16 +244,6 @@ export default function LocationDetailScreen() {
                   }}
                 >
                   Staff Update
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Fonts.regular,
-                    fontSize: 11,
-                    color: Colors.textTertiary,
-                    marginTop: 2,
-                  }}
-                >
-                  Visible to staff
                 </Text>
               </Pressable>
             </Link>

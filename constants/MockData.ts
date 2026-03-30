@@ -224,8 +224,6 @@ export const MOCK_STAFF_UPDATES: StaffUpdate[] = [
   },
 ];
 
-export const STAFF_PIN = '1234';
-
 export const STATUS_LABELS: Record<string, string> = {
   available: 'Available',
   almost_full: 'Almost Full',

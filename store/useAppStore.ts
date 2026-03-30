@@ -5,7 +5,6 @@ import type {
   Location,
   Zone,
   AppNotification,
-  User,
   Preferences,
   SeatStatus,
   StaffUpdate,
@@ -23,22 +22,20 @@ interface AppState {
   zones: Zone[];
   notifications: AppNotification[];
   staffUpdates: StaffUpdate[];
-  user: User;
-  preferences: Preferences;
 
-  // Staff auth
-  isStaffAuthenticated: boolean;
+  // Pro status (purchase state, separate from auth)
+  isPro: boolean;
+
+  // Preferences
+  preferences: Preferences;
 
   // Watch list for notifications
   watchedZones: string[];
 
   // Actions
-  setUserPro: (isPro: boolean) => void;
-  setUserRole: (role: 'student' | 'staff') => void;
+  setIsPro: (isPro: boolean) => void;
   toggleDarkMode: () => void;
   toggleNotifications: () => void;
-  authenticateStaff: () => void;
-  logoutStaff: () => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
   toggleWatchZone: (zoneId: string) => void;
@@ -80,24 +77,14 @@ export const useAppStore = create<AppStore>()(
       zones: MOCK_ZONES,
       notifications: MOCK_NOTIFICATIONS,
       staffUpdates: MOCK_STAFF_UPDATES,
-      user: {
-        isPro: false,
-        role: 'student',
-        name: 'Alex Johnson',
-        avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face',
-      },
+      isPro: false,
       preferences: {
         darkMode: false,
         notificationsEnabled: true,
       },
-      isStaffAuthenticated: false,
       watchedZones: [],
 
-      setUserPro: (isPro) =>
-        set((state) => ({ user: { ...state.user, isPro } })),
-
-      setUserRole: (role) =>
-        set((state) => ({ user: { ...state.user, role } })),
+      setIsPro: (isPro) => set({ isPro }),
 
       toggleDarkMode: () =>
         set((state) => ({
@@ -114,10 +101,6 @@ export const useAppStore = create<AppStore>()(
             notificationsEnabled: !state.preferences.notificationsEnabled,
           },
         })),
-
-      authenticateStaff: () => set({ isStaffAuthenticated: true }),
-
-      logoutStaff: () => set({ isStaffAuthenticated: false }),
 
       markNotificationRead: (id) =>
         set((state) => ({
@@ -147,7 +130,6 @@ export const useAppStore = create<AppStore>()(
         const location = state.locations.find((l) => l.id === locationId);
         if (!zone || !location) return;
 
-        // Calculate new available seats based on status
         let newAvailable = zone.availableSeats;
         if (status === 'available') {
           newAvailable = Math.round(zone.totalSeats * 0.8);
@@ -168,14 +150,12 @@ export const useAppStore = create<AppStore>()(
             : z
         );
 
-        // Recalculate location status
         const updatedLocations = state.locations.map((l) =>
           l.id === locationId
             ? recalculateLocationStatus(l, updatedZones)
             : l
         );
 
-        // Add staff update log
         const newUpdate: StaffUpdate = {
           id: `update-${Date.now()}`,
           locationName: location.name,
@@ -184,7 +164,6 @@ export const useAppStore = create<AppStore>()(
           timestamp: 'Just now',
         };
 
-        // Add notification
         const statusLabel =
           status === 'available'
             ? 'Available'
@@ -213,9 +192,8 @@ export const useAppStore = create<AppStore>()(
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({
         preferences: state.preferences,
-        user: state.user,
+        isPro: state.isPro,
         watchedZones: state.watchedZones,
-        isStaffAuthenticated: state.isStaffAuthenticated,
       }),
     }
   )

@@ -7,7 +7,7 @@ import { Fonts } from '@/constants/Typography';
 import { UpgradeBanner } from '@/components/upgrade-banner';
 import { useAppStore } from '@/store/useAppStore';
 
-const statusIcon: Record<string, { icon: string; color: string }> = {
+const statusIcon: Record<string, { icon: string; color: string; }> = {
   Available: { icon: 'checkmark-circle', color: Colors.available },
   'Almost Full': { icon: 'warning', color: Colors.almostFull },
   Full: { icon: 'close-circle', color: Colors.full },
@@ -28,7 +28,7 @@ export default function NotificationsScreen() {
   const markAllNotificationsRead = useAppStore(
     (s) => s.markAllNotificationsRead
   );
-  const user = useAppStore((s) => s.user);
+  const isPro = useAppStore((s) => s.isPro);
   const preferences = useAppStore((s) => s.preferences);
   const toggleNotifications = useAppStore((s) => s.toggleNotifications);
 
@@ -120,7 +120,7 @@ export default function NotificationsScreen() {
       </View>
 
       {/* Priority notifications (Pro feature) */}
-      {!user.isPro && (
+      {!isPro && (
         <View style={{ marginBottom: 20 }}>
           <View
             style={{

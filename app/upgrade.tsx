@@ -21,8 +21,8 @@ const FEATURES = [
 export default function UpgradeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const setUserPro = useAppStore((s) => s.setUserPro);
-  const isPro = useAppStore((s) => s.user.isPro);
+  const setIsPro = useAppStore((s) => s.setIsPro);
+  const isPro = useAppStore((s) => s.isPro);
 
   const [products, setProducts] = useState<AdaptyPaywallProduct[]>([]);
   const [isPurchasing, setIsPurchasing] = useState(false);
@@ -57,7 +57,7 @@ export default function UpgradeScreen() {
         const result = await adapty.makePurchase(products[0]);
         switch (result.type) {
           case 'success':
-            setUserPro(true);
+            setIsPro(true);
             router.back();
             break;
           case 'user_cancelled':
@@ -77,7 +77,7 @@ export default function UpgradeScreen() {
       // Fallback: simulate purchase in mock/dev mode
       setIsPurchasing(true);
       setTimeout(() => {
-        setUserPro(true);
+        setIsPro(true);
         setIsPurchasing(false);
         router.back();
       }, 1000);
@@ -90,7 +90,7 @@ export default function UpgradeScreen() {
       const premium =
         profile?.accessLevels?.['premium']?.isActive ?? false;
       if (premium) {
-        setUserPro(true);
+        setIsPro(true);
         router.back();
       } else {
         setError('No previous purchase found');

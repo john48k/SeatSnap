@@ -31,13 +31,6 @@ export interface AppNotification {
   isRead: boolean;
 }
 
-export interface User {
-  isPro: boolean;
-  role: UserRole;
-  name: string;
-  avatarUrl: string;
-}
-
 export interface Preferences {
   darkMode: boolean;
   notificationsEnabled: boolean;
